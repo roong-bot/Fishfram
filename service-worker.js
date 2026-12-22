@@ -1,4 +1,4 @@
-const CACHE_NAME = 'farmdee-shell-v16';
+const CACHE_NAME = 'farmdee-shell-v17';
 const APP_SHELL = ['./', './index.html', './firebase-app.js', './mobile.css', './mobile-pwa.js', './i18n.js', './overview-live.js', './manifest.webmanifest', './icons/fish-farm.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
