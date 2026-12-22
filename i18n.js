@@ -59,7 +59,7 @@
     ["วันอาทิตย์","Sunday","রবিবার"],
     ["เช่น BD-01 หรือ POND-01","e.g. BD-01 or POND-01","যেমন BD-01 বা POND-01"],
     ["เช่น Mr. Shaiful","e.g. Mr. Shaiful","যেমন Mr. Shaiful"],
-    ["เช่น Gazipur / Upazila","e.g. Gazipur / Upazila","যেমন গাজীপুর / উপজেলা"]
+    ["เช่น Gazipur / Upazila","e.g. Gazipur / Upazila","যেমন গাজীপুর / উপজেলা"],
     ["ผลผลิตและรายได้","Production & revenue","উৎপাদন ও আয়"],
     ["สถิติย้อนหลัง 6 เดือน","6-month history","গত ৬ মাসের পরিসংখ্যান"],
     ["ผลผลิต (กก.) รายได้ (พันบาท)","Production (kg) · Revenue (thousand BDT)","উৎপাদন (কেজি) · আয় (হাজার BDT)"],
@@ -93,7 +93,48 @@
     ["เลือกเกษตรกร","Select farmer","খামারি নির্বাচন করুন"],
     ["ข้อมูลสมมติจากรายงาน 4 ชีต · แสดงแยกจากชุด Proof และข้อมูลบันทึกจริง","Sample data from four report sheets · shown separately from Proof and actual records","চারটি রিপোর্ট শিটের নমুনা তথ্য · Proof ও প্রকৃত রেকর্ড থেকে আলাদা"],
     ["แสดงบ่อทั้งหมดแล้ว","Showing all ponds","সব পুকুর দেখানো হচ্ছে"],
-    ["ดูทั้งหมด →","View all →","সব দেখুন →"]
+    ["ดูทั้งหมด →","View all →","সব দেখুন →"],
+    ["บ่อใหม่/บ่อเดิม","new/existing pond","নতুন/পুরোনো পুকুর"],
+    ["คันบ่อ ดิน pH น้ำ และระบบระบาย","pond banks, soil, water pH and drainage","পুকুরের পাড়, মাটি, পানির pH ও নিষ্কাশন ব্যবস্থা"],
+    ["แหล่งฟาร์ม/Batch · ขนส่ง · จำนวนรับและปล่อย · การปรับสภาพ","source farm/batch · transport · received and stocked quantity · acclimation","উৎস খামার/ব্যাচ · পরিবহন · গ্রহণ ও মজুদের সংখ্যা · অভিযোজন"],
+    ["DO · อุณหภูมิ · pH · ความโปร่งใส · TAN · Nitrite · สี/สภาพน้ำ","DO · temperature · pH · transparency · TAN · nitrite · water color/condition","DO · তাপমাত্রা · pH · স্বচ্ছতা · TAN · নাইট্রাইট · পানির রং/অবস্থা"],
+    ["ชนิดและปริมาณ · เวลา/มื้อ · ความเร็วการกิน · อาหารเหลือ","type and quantity · time/meal · feeding speed · leftover feed","ধরন ও পরিমাণ · সময়/খাবার · খাওয়ার গতি · অবশিষ্ট খাদ্য"],
+    ["สุ่มชั่ง/วัด · วันที่และวิธีสุ่ม · ABW · ADG · เทียบเป้าหมาย","sample weighing/measurement · date and method · ABW · ADG · target comparison","নমুনা ওজন/পরিমাপ · তারিখ ও পদ্ধতি · ABW · ADG · লক্ষ্যের সঙ্গে তুলনা"],
+    ["พฤติกรรม · การกิน · สภาพผิว/เหงือก · จำนวนตาย · การวินิจฉัย","behavior · feeding · skin/gill condition · mortality · diagnosis","আচরণ · খাদ্যগ্রহণ · ত্বক/ফুলকার অবস্থা · মৃত্যু · রোগ নির্ণয়"],
+    ["สุ่มชั่ง · จำนวน/น้ำหนักที่จับ · ประเมินปลาคงเหลือแยกชนิด","sample weighing · harvested quantity/weight · estimate remaining fish by species","নমুনা ওজন · আহরিত মাছের সংখ্যা/ওজন · প্রজাতি অনুযায়ী অবশিষ্ট মাছের হিসাব"],
+    ["SR · FCR · ADG · ผลผลิต · ต้นทุน/รายได้ · กำไรต่อบ่อ","SR · FCR · ADG · production · costs/revenue · profit per pond","SR · FCR · ADG · উৎপাদন · খরচ/আয় · প্রতি পুকুরের লাভ"],
+    ["วันที่พบ · ความผิดปกติ/สาเหตุ · แนวทางแก้ · ผู้รับผิดชอบ · ผลติดตาม","date found · issue/cause · corrective action · owner · follow-up result","শনাক্তের তারিখ · সমস্যা/কারণ · সংশোধনী পদক্ষেপ · দায়িত্বপ্রাপ্ত ব্যক্তি · অনুসরণের ফলাফল"],
+    ["ข้อมูลรายตัว","farmer-level report","খামারিভিত্তিক প্রতিবেদন"],
+    ["ข้อมูลสมมติจากรายงาน 4 ชีต · แสดงแยกจากชุด Proof และข้อมูลบันทึกจริง","Sample data from four report sheets · kept separate from Proof and actual records","চারটি রিপোর্ট শিটের নমুনা তথ্য · Proof ও প্রকৃত রেকর্ড থেকে আলাদা"],
+    ["เลือกเกษตรกร","Select farmer","খামারি নির্বাচন করুন"],
+    ["ทุกเกษตรกร","All farmers","সব খামারি"],
+    ["ตาย","Mortality","মৃত্যু"],
+    ["รอด","Survival","বেঁচে থাকা"],
+    ["อาหารสะสม","Cumulative feed","মোট খাদ্য"],
+    ["น้ำหนักเฉลี่ยล่าสุด","Latest average weight","সর্বশেষ গড় ওজন"],
+    ["ชีวมวลประมาณการ","Estimated biomass","আনুমানিক বায়োমাস"],
+    ["แนวโน้มน้ำหนักเฉลี่ย","Average weight trend","গড় ওজনের প্রবণতা"],
+    ["ข้อมูลในไฟล์นี้","In this file","এই ফাইলে"],
+    ["เป็นรายงานติดตามการเลี้ยงแยกตามเกษตรกร ไม่ใช่ข้อมูลชั่งน้ำหนักปลาเป็นรายตัว","is a grow-out report by farmer, not individual fish weight measurements","এটি খামারিভিত্তিক চাষের প্রতিবেদন, প্রতিটি মাছের ওজনের তথ্য নয়"],
+    ["ค่าที่รายงานในไฟล์","values reported in the file","ফাইলে দেওয়া মান"],
+    ["อัปเดต","Updated","হালনাগাদ"],
+    ["โหลดได้","loaded","লোড হয়েছে"],
+    ["พื้นที่","areas","এলাকা"],
+    ["ไม่พบฝนหนัก","No heavy rain","ভারী বৃষ্টি নেই"],
+    ["โอกาส","Chance","সম্ভাবনা"],
+    ["เพิ่มพื้นที่","Add area","এলাকা যোগ করুন"],
+    ["คาดว่าจะมีฝนหนัก","forecast to receive heavy rain","ভারী বৃষ্টির পূর্বাভাস রয়েছে"],
+    ["ปกติ","Normal","স্বাভাবিক"],
+    ["ปลานิล","Tilapia","তেলাপিয়া"],
+    ["ปลาดุก","Catfish","ক্যাটফিশ"],
+    ["ปลาตะเพียน","Silver barb","সিলভার বার্ব"],
+    ["ใกล้จับขาย","Nearly ready for harvest","আহরণের কাছাকাছি"],
+    ["รอบเช้า","morning round","সকালের পর্ব"],
+    ["รอบบ่าย","afternoon round","বিকেলের পর্ব"],
+    ["อาหารเม็ดโปรตีน","protein pellets","প্রোটিন পেলেট"],
+    ["ควรมี","target","লক্ষ্য"],
+    ["Sign in ฟาร์ม","Farm sign-in","খামারে সাইন ইন করুন"],
+    ["ใช้ Username และ PIN ของคุณ ข้อมูลฟาร์มจะเปิดให้เฉพาะบัญชีที่แอดมินอนุมัติแล้ว","Use your username and PIN. Farm data is available only to administrator-approved accounts.","আপনার ব্যবহারকারীর নাম ও PIN দিন। প্রশাসক অনুমোদিত অ্যাকাউন্টই খামারের তথ্য দেখতে পারবে।"]
   ];
   const dict = { en: new Map(rows.map(([th,en]) => [th,en])), bn: new Map(rows.map(([th,,bn]) => [th,bn])) };
   const storageKey = 'farmdeeLanguageV1';
@@ -108,12 +149,8 @@
     if (exact) return value.replace(trimmed, exact);
     let result = value;
     for (const [th, translated] of sorted[language]) {
-      if (th.length >= 7) {
-        result = result.split(th).join(translated);
-      } else {
-        const escaped = th.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        result = result.replace(new RegExp(`(^|\\s)${escaped}(?=\\s|$)`, 'g'), `$1${translated}`);
-      }
+      const escaped = th.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      result = result.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'gu'), translated);
     }
     return result;
   }
