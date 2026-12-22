@@ -258,7 +258,16 @@ async function prepareCloudState() {
         originalSetItem.call(localStorage, item.id, item.data().value);
       }
     }
-    for (const key of syncKeys) if (!cloudKeys.has(key)) originalRemoveItem.call(localStorage, key);
+    // Keep and upload local data that has not reached Firestore yet. Removing it
+    // here made a local save disappear on the next reload when only some keys
+    // already existed in the shared farmState collection.
+    for (const key of syncKeys) {
+      if (cloudKeys.has(key)) continue;
+      const value = localStorage.getItem(key);
+      if (value !== null) {
+        await setDoc(doc(db, 'farmState', key), { value, updatedBy: activeUser.uid, updatedAt: serverTimestamp() });
+      }
+    }
   }
   syncReady = true;
   if (stopCloudListener) stopCloudListener();
@@ -282,7 +291,13 @@ Storage.prototype.setItem = function (key, value) {
   clearTimeout(writeTimers.get(key));
   writeTimers.set(key, setTimeout(() => {
     setDoc(doc(db, 'farmState', String(key)), { value: String(value), updatedBy: activeUser.uid, updatedAt: serverTimestamp() }, { merge: true })
-      .catch(() => console.warn('Firebase save failed for', key));
+      .catch(error => {
+        console.warn('Firebase save failed for', key, error);
+        const reason = error?.code === 'permission-denied'
+          ? 'Firebase ปฏิเสธสิทธิ์บันทึก ตรวจสอบสถานะอนุมัติของบัญชีและ Firestore Rules'
+          : 'ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง';
+        window.dispatchEvent(new CustomEvent('farm-cloud-save-error', { detail: { key: String(key), reason } }));
+      });
   }, 500));
 };
 Storage.prototype.removeItem = function (key) {
@@ -290,6 +305,15 @@ Storage.prototype.removeItem = function (key) {
   if (this !== localStorage || !syncReady || !activeUser || !syncKeys.includes(String(key))) return;
   import('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js').then(({ deleteDoc }) => deleteDoc(doc(db, 'farmState', String(key)))).catch(() => {});
 };
+
+window.addEventListener('farm-cloud-save-error', event => {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = `เก็บข้อมูลไว้ในเครื่องแล้ว แต่ส่งขึ้น Firebase ไม่สำเร็จ (${event.detail?.reason || 'ลองใหม่อีกครั้ง'})`;
+  toast.classList.add('show');
+  clearTimeout(window.farmCloudSaveToastTimer);
+  window.farmCloudSaveToastTimer = setTimeout(() => toast.classList.remove('show'), 6000);
+});
 
 onAuthStateChanged(auth, async user => {
   if (registrationInProgress) return;
