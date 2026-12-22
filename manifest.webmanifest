@@ -1,0 +1,13 @@
+{
+  "name": "ฟาร์มดี — ระบบจัดการฟาร์มปลา",
+  "short_name": "ฟาร์มดี",
+  "description": "ระบบจัดการบ่อปลา บันทึกการเลี้ยง และวิเคราะห์ผลผลิต",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f9f6",
+  "theme_color": "#26785c",
+  "icons": [{ "src": "./icons/fish-farm.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
