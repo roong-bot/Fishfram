@@ -248,7 +248,13 @@
     ["อาหารคงเหลือ","Feed remaining","অবশিষ্ট খাদ্য"],
     ["ผลผลิตเดือนนี้","Production this month","এই মাসের উৎপাদন"],
     ["เพิ่มขึ้น","Increase","বৃদ্ধি"],
-    ["จากเดือนก่อน","from last month","গত মাসের তুলনায়"]
+    ["จากเดือนก่อน","from last month","গত মাসের তুলনায়"],
+    ["รวมจากยอดปลาตั้งต้นและบันทึกการตายของบ่อที่ลงทะเบียน","Total initial fish less recorded mortality for registered ponds","নিবন্ধিত পুকুরের প্রাথমিক মাছ থেকে নথিভুক্ত মৃত্যু বাদ দিয়ে মোট"],
+    ["ยังไม่มีข้อมูลสต็อกอาหารที่บันทึก","No feed stock records yet","খাদ্য মজুতের কোনো রেকর্ড নেই"],
+    ["รวมจากบันทึกการจับปลาเดือนนี้","Total from this month's harvest records","এই মাসের আহরণ রেকর্ডের মোট"],
+    ["ยังไม่มีบ่อที่ลงทะเบียน","No ponds registered yet","এখনও কোনো পুকুর নিবন্ধিত হয়নি"],
+    ["ไม่ระบุชื่อเกษตรกร","Farmer not specified","খামারির নাম দেওয়া হয়নি"],
+    ["ปล่อยเริ่มต้น","initially stocked","প্রাথমিকভাবে মজুদ"]
   ];
   const dict = { en: new Map(rows.map(([th,en]) => [th,en])), bn: new Map(rows.map(([th,,bn]) => [th,bn])) };
   const storageKey = 'farmdeeLanguageV1';

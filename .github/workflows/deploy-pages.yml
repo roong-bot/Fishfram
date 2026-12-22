@@ -31,6 +31,7 @@ jobs:
           cp mobile.css site/mobile.css
           cp mobile-pwa.js site/mobile-pwa.js
           cp i18n.js site/i18n.js
+          cp overview-live.js site/overview-live.js
           cp manifest.webmanifest site/manifest.webmanifest
           cp service-worker.js site/service-worker.js
           mkdir -p site/icons
