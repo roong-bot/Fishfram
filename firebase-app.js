@@ -36,6 +36,7 @@ const db = getFirestore(app);
 const syncKeys = [
   'fishFarmRecordsV1',
   'tilapiaPondsV1',
+  'tilapiaMarketBenchmarksV1',
   'tilapiaVisitsV1',
   'fishWeatherCustomAreas',
   'tilapiaHarvestClosuresV1',
