@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function memberPath(uid) {
+      return /databases/$(database)/documents/members/$(uid);
+    }
+
+    function hasMember(uid) {
+      return exists(memberPath(uid));
+    }
+
+    function member(uid) {
+      return get(memberPath(uid)).data;
+    }
+
+    function approved() {
+      return signedIn()
+        && hasMember(request.auth.uid)
+        && member(request.auth.uid).status == 'approved';
+    }
+
+    function owner() {
+      return approved() && member(request.auth.uid).role == 'owner';
+    }
+
+    function manager() {
+      return approved()
+        && member(request.auth.uid).role in ['owner', 'manager'];
+    }
+
+    function canWriteFarm() {
+      return approved()
+        && member(request.auth.uid).role in ['owner', 'manager', 'worker'];
+    }
+
+    match /members/{uid} {
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'displayName', 'username', 'status', 'role', 'createdAt'
+        ])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.role == 'worker';
+
+      allow get: if signedIn() && (request.auth.uid == uid || manager());
+      allow list: if manager();
+
+      allow update: if owner()
+        || (manager()
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'updatedAt'])
+          && request.resource.data.role == resource.data.role);
+
+      allow delete: if owner();
+    }
+
+    match /farmState/{key} {
+      allow read: if approved();
+      allow create, update, delete: if canWriteFarm();
+    }
+  }
+}

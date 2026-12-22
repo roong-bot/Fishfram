@@ -1,0 +1,14 @@
+*.xlsx
+*.xls
+~$*
+.firebase/
+.firebaserc
+.env
+.env.*
+!.env.example
+node_modules/
+firebase-debug.log
+fishlog/
+work/
+outputs/
+private-data/
