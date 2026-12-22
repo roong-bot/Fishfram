@@ -288,8 +288,8 @@
     if (!actions || document.getElementById('farmLanguage')) return;
     const label = document.createElement('label'); label.className = 'farm-language-label'; label.setAttribute('aria-label','Language');
     const select = document.createElement('select'); select.id='farmLanguage'; select.className='farm-language'; select.setAttribute('aria-label','Language');
-    [['th','ไทย'],['en','English'],['bn','বাংলা']].forEach(([value,name])=>{const o=document.createElement('option');o.value=value;o.textContent=name;select.append(o)});
-    select.value=language; select.addEventListener('change',()=>setLanguage(select.value)); label.append(select); actions.prepend(label);
+    [['th','🇹🇭 ไทย'],['en','🇬🇧 English'],['bn','🇧🇩 বাংলা']].forEach(([value,name])=>{const o=document.createElement('option');o.value=value;o.textContent=name;select.append(o)});
+    select.value=language; select.addEventListener('change',()=>setLanguage(select.value)); label.append(select); actions.append(label);
   }
   function setLanguage(next) {
     language = dict[next] ? next : 'th'; localStorage.setItem(storageKey,language);
