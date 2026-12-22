@@ -272,6 +272,8 @@
     ['เตรียมบ่อ คุณภาพน้ำ และติดตามงาน','Pond preparation, water quality and follow-up','পুকুর প্রস্তুতি, পানির গুণমান ও অনুসরণ'],['แหล่งที่มาและการปล่อยลงบ่อ','Source and stocking','উৎস ও মজুদ'],['ชนิดอาหารและการให้อาหาร','Feed types and feeding','খাদ্যের ধরন ও খাদ্য প্রদান']
 ,
     ['บันทึกทุกขั้นตอนตั้งแต่เตรียมบ่อจนสรุปผลการเลี้ยง','Record every step from pond preparation through production results','পুকুর প্রস্তুতি থেকে উৎপাদনের ফলাফল পর্যন্ত প্রতিটি ধাপ নথিভুক্ত করুন']
+,
+    ['ขั้นตอน 2: Visiting · 1 แถวต่อ 1 บ่อต่อ 1 วันที่เข้าเยี่ยม','Step 2: Visiting · one row per pond per visit date','ধাপ ২: পরিদর্শন · প্রতি তারিখে প্রতি পুকুরের জন্য একটি সারি']
   ];
   const dict = { en: new Map(rows.map(([th,en]) => [th,en])), bn: new Map(rows.map(([th,,bn]) => [th,bn])) };
   const storageKey = 'farmdeeLanguageV1';
