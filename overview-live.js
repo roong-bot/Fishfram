@@ -2,6 +2,7 @@
   const pondKey = 'tilapiaPondsV1';
   const visitKey = 'tilapiaVisitsV1';
   const harvestKey = 'tilapiaHarvestClosuresV1';
+  const recordKey = 'fishFarmRecordsV1';
   const put = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
   const read = key => {
     try { return JSON.parse(localStorage.getItem(key) || '[]'); }
@@ -30,6 +31,10 @@
     const totalFish = ponds.reduce((sum, pond) => sum + currentFish(pond), 0);
     put('frySummaryPonds', ponds.length.toLocaleString());
     put('frySummaryFish', totalFish.toLocaleString());
+        const managementRecords = read(recordKey).filter(row => ['pondprep', 'water', 'followup'].includes(row.section));
+    const waterChecks = visits.filter(row => ['temp', 'do', 'ph', 'tan', 'nitrite'].some(key => row[key] !== null && row[key] !== undefined && row[key] !== '')).length;
+    put('managementSummaryRecords', `${managementRecords.length.toLocaleString()} ${tr('รายการ')}`);
+    put('managementSummaryChecks', `${waterChecks.toLocaleString()} ${tr('ครั้ง')}`);
     const feedRows = visits.filter(row => Number(row.feedKg) > 0);
     const feedKg = feedRows.reduce((sum, row) => sum + (Number(row.feedKg) || 0), 0);
     const feedCost = feedRows.reduce((sum, row) => sum + (row.feedPrice == null ? 0 : (Number(row.feedKg) || 0) * Number(row.feedPrice)), 0);
