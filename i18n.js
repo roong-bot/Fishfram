@@ -60,6 +60,40 @@
     ["เช่น BD-01 หรือ POND-01","e.g. BD-01 or POND-01","যেমন BD-01 বা POND-01"],
     ["เช่น Mr. Shaiful","e.g. Mr. Shaiful","যেমন Mr. Shaiful"],
     ["เช่น Gazipur / Upazila","e.g. Gazipur / Upazila","যেমন গাজীপুর / উপজেলা"]
+    ["ผลผลิตและรายได้","Production & revenue","উৎপাদন ও আয়"],
+    ["สถิติย้อนหลัง 6 เดือน","6-month history","গত ৬ মাসের পরিসংখ্যান"],
+    ["ผลผลิต (กก.) รายได้ (พันบาท)","Production (kg) · Revenue (thousand BDT)","উৎপাদন (কেজি) · আয় (হাজার BDT)"],
+    ["คุณภาพน้ำ","Water quality","পানির গুণমান"],
+    ["ตรวจล่าสุดวันนี้ 08:30 น.","Last checked today at 08:30","আজ ০৮:৩০-এ সর্বশেষ পরীক্ষা"],
+    ["รายละเอียด →","Details →","বিস্তারিত →"],
+    ["อุณหภูมิน้ำ","Water temperature","পানির তাপমাত্রা"],
+    ["ค่ามาตรฐาน","Standard range","মানদণ্ড"],
+    ["ออกซิเจนละลายน้ำ","Dissolved oxygen","দ্রবীভূত অক্সিজেন"],
+    ["แอมโมเนีย","Ammonia","অ্যামোনিয়া"],
+    ["งานวันนี้","Today’s tasks","আজকের কাজ"],
+    ["รายการเสร็จแล้ว","completed tasks","সম্পন্ন কাজ"],
+    ["ให้อาหารปลา รอบเช้า","Feed fish · morning round","মাছকে খাবার দিন · সকালের পর্ব"],
+    ["ให้อาหารปลา รอบบ่าย","Feed fish · afternoon round","মাছকে খাবার দিন · বিকেলের পর্ব"],
+    ["ตรวจวัดคุณภาพน้ำ","Check water quality","পানির গুণমান পরীক্ষা করুন"],
+    ["ทำความสะอาดเครื่องตีน้ำ","Clean the aerator","এয়ারেটর পরিষ্কার করুন"],
+    ["อาหารปลานิล","Tilapia feed","তেলাপিয়া খাদ্য"],
+    ["อาหารปลาดุก","Catfish feed","ক্যাটফিশ খাদ্য"],
+    ["อาหารเม็ดลอย · ควรมี 200 กก.","Floating pellets · target 200 kg","ভাসমান পেলেট · লক্ষ্য ২০০ কেজি"],
+    ["อาหารเม็ดจม · ควรมี 150 กก.","Sinking pellets · target 150 kg","ডুবন্ত পেলেট · লক্ষ্য ১৫০ কেজি"],
+    ["เกณฑ์ฝนหนักตาม BMD: 44–88 มม./วัน · ฝนหนักมาก: >88 มม./วัน · พยากรณ์โดย Open-Meteo (แบบจำลองสภาพอากาศ ไม่ใช่ประกาศเตือนภัยจาก BMD) · ต้องเชื่อมต่ออินเทอร์เน็ต","BMD heavy rain: 44–88 mm/day · very heavy rain: >88 mm/day · Open-Meteo forecast model, not an official BMD warning · Internet required","BMD অনুযায়ী ভারী বৃষ্টি: ৪৪–৮৮ মিমি/দিন · অতি ভারী বৃষ্টি: >৮৮ মিমি/দিন · Open-Meteo পূর্বাভাস মডেল, এটি BMD-এর সরকারি সতর্কতা নয় · ইন্টারনেট প্রয়োজন"],
+    ["กำลังเรียกพยากรณ์อากาศรายพื้นที่…","Loading local weather forecasts…","স্থানীয় আবহাওয়ার পূর্বাভাস লোড হচ্ছে…"],
+    ["ไม่พบพื้นที่ที่คาดว่าจะมีฝนหนัก","No areas forecast to receive heavy rain","কোনো এলাকায় ভারী বৃষ্টির পূর্বাভাস নেই"],
+    ["สมัครได้โดยไม่ต้องใช้อีเมล แต่ต้องรอผู้ดูแลอนุมัติก่อนใช้งาน","No email is needed to register, but an administrator must approve your account first.","নিবন্ধনে ইমেইল লাগবে না, তবে ব্যবহারের আগে প্রশাসকের অনুমোদন লাগবে।"],
+    ["ใช้ชื่อผู้ใช้และ PIN ของคุณ ข้อมูลฟาร์มจะเปิดให้เฉพาะบัญชีที่แอดมินอนุมัติแล้ว","Use your username and PIN. Farm data is available only to administrator-approved accounts.","আপনার ব্যবহারকারীর নাম ও পিন দিন। প্রশাসক-অনুমোদিত অ্যাকাউন্টই খামারের তথ্য দেখতে পারবে।"],
+    ["เข้าสู่ระบบฟาร์ม","Sign in to the farm","খামারে সাইন ইন করুন"],
+    ["PIN (6–8 หลัก)","PIN (6–8 digits)","পিন (৬–৮ সংখ্যা)"],
+    ["ทั้งหมด","All","সব"],
+    ["ทุกเกษตรกร","All farmers","সব খামারি"],
+    ["แนวโน้มน้ำหนักเฉลี่ย","Average weight trend","গড় ওজনের প্রবণতা"],
+    ["เลือกเกษตรกร","Select farmer","খামারি নির্বাচন করুন"],
+    ["ข้อมูลสมมติจากรายงาน 4 ชีต · แสดงแยกจากชุด Proof และข้อมูลบันทึกจริง","Sample data from four report sheets · shown separately from Proof and actual records","চারটি রিপোর্ট শিটের নমুনা তথ্য · Proof ও প্রকৃত রেকর্ড থেকে আলাদা"],
+    ["แสดงบ่อทั้งหมดแล้ว","Showing all ponds","সব পুকুর দেখানো হচ্ছে"],
+    ["ดูทั้งหมด →","View all →","সব দেখুন →"]
   ];
   const dict = { en: new Map(rows.map(([th,en]) => [th,en])), bn: new Map(rows.map(([th,,bn]) => [th,bn])) };
   const storageKey = 'farmdeeLanguageV1';
@@ -69,8 +103,18 @@
   const sorted = Object.fromEntries(Object.entries(dict).map(([key,map]) => [key,[...map.entries()].sort((a,b)=>b[0].length-a[0].length)]));
   function translate(value) {
     if (language === 'th' || !value) return value;
+    const trimmed = value.trim();
+    const exact = dict[language].get(trimmed);
+    if (exact) return value.replace(trimmed, exact);
     let result = value;
-    for (const [th, translated] of sorted[language]) result = result.split(th).join(translated);
+    for (const [th, translated] of sorted[language]) {
+      if (th.length >= 7) {
+        result = result.split(th).join(translated);
+      } else {
+        const escaped = th.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        result = result.replace(new RegExp(`(^|\\s)${escaped}(?=\\s|$)`, 'g'), `$1${translated}`);
+      }
+    }
     return result;
   }
   function translateNode(node) {
