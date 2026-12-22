@@ -31,6 +31,27 @@
     const totalFish = ponds.reduce((sum, pond) => sum + currentFish(pond), 0);
     put('frySummaryPonds', ponds.length.toLocaleString());
     put('frySummaryFish', totalFish.toLocaleString());
+    const byFarmer = new Map();
+    ponds.forEach(pond => {
+      const name = String(pond.farmer || tr('ไม่ระบุชื่อเกษตรกร')).trim() || tr('ไม่ระบุชื่อเกษตรกร');
+      const key = name.toLocaleLowerCase();
+      const row = byFarmer.get(key) || { name, ponds: [], fish: 0, mrp: 0, paid: 0, hasMrp: false, hasPaid: false };
+      const unitFactor = pond.seedPriceUnit === 'thousand' ? (Number(pond.initialFish) || 0) / 1000 : (Number(pond.initialFish) || 0);
+      const mrpTotal = Number(pond.seedMrpTotal) || ((Number(pond.seedMrp) || 0) * unitFactor);
+      const paidTotal = Number(pond.seedCost) || ((Number(pond.seedPurchasePrice) || 0) * unitFactor);
+      row.ponds.push(pond.id);
+      row.fish += Number(pond.initialFish) || 0;
+      row.mrp += mrpTotal;
+      row.paid += paidTotal;
+      row.hasMrp ||= Number(pond.seedMrp) > 0 || Number(pond.seedMrpTotal) > 0;
+      row.hasPaid ||= Number(pond.seedPurchasePrice) > 0 || Number(pond.seedCost) > 0;
+      byFarmer.set(key, row);
+    });
+    const priceSummary = document.getElementById('fryFarmerValueSummary');
+    if (priceSummary) {
+      const totals = [...byFarmer.values()].sort((a, b) => a.name.localeCompare(b.name));
+      priceSummary.innerHTML = totals.length ? totals.map(row => `<div class="fry-farmer-row"><b>${esc(row.name)}</b><small>${row.ponds.map(esc).join(', ')} · ${row.fish.toLocaleString()} ${tr('ตัว')}</small><span>${tr('มูลค่ารวมตาม MRP')}: ${row.hasMrp ? `${row.mrp.toLocaleString(undefined, { maximumFractionDigits: 2 })} BDT` : '—'}</span><strong>${tr('มูลค่ารวมที่เกษตรกรซื้อ')}: ${row.hasPaid ? `${row.paid.toLocaleString(undefined, { maximumFractionDigits: 2 })} BDT` : '—'}</strong></div>`).join('') : `<small>${tr('ยังไม่มีข้อมูลราคา')}</small>`;
+    }
         const managementRecords = read(recordKey).filter(row => ['pondprep', 'water', 'followup'].includes(row.section));
     const waterChecks = visits.filter(row => ['temp', 'do', 'ph', 'tan', 'nitrite'].some(key => row[key] !== null && row[key] !== undefined && row[key] !== '')).length;
     put('managementSummaryRecords', `${managementRecords.length.toLocaleString()} ${tr('รายการ')}`);
