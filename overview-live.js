@@ -2,6 +2,7 @@
   const pondKey = 'tilapiaPondsV1';
   const visitKey = 'tilapiaVisitsV1';
   const harvestKey = 'tilapiaHarvestClosuresV1';
+  const put = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
   const read = key => {
     try { return JSON.parse(localStorage.getItem(key) || '[]'); }
     catch { return []; }
@@ -25,6 +26,23 @@
     const ponds = read(pondKey);
     const active = ponds.filter(pond => pond.status !== 'resting' && !pond.resting).length;
     const resting = ponds.length - active;
+    const visits = read(visitKey);
+    const totalFish = ponds.reduce((sum, pond) => sum + currentFish(pond), 0);
+    put('frySummaryPonds', ponds.length.toLocaleString());
+    put('frySummaryFish', totalFish.toLocaleString());
+    const feedRows = visits.filter(row => Number(row.feedKg) > 0);
+    const feedKg = feedRows.reduce((sum, row) => sum + (Number(row.feedKg) || 0), 0);
+    const feedCost = feedRows.reduce((sum, row) => sum + (row.feedPrice == null ? 0 : (Number(row.feedKg) || 0) * Number(row.feedPrice)), 0);
+    put('feedSummaryKg', `${feedKg.toLocaleString(undefined, { maximumFractionDigits: 1 })} ${tr('กก.')}`);
+    put('feedSummarySpend', feedRows.some(row => row.feedPrice != null) ? `${feedCost.toLocaleString(undefined, { maximumFractionDigits: 0 })} BDT` : '—');
+    const now = new Date();
+    const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const harvestRows = [...read(harvestKey), ...visits].filter(row => String(row.date || '').slice(0, 7) === monthKey);
+    const harvestKg = harvestRows.reduce((sum, row) => sum + (Number(row.harvestKg) || 0), 0);
+    const measured = [...visits].filter(row => Number(row.meanWeight) > 0).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))[0];
+    put('fishSummaryKg', `${harvestKg.toLocaleString(undefined, { maximumFractionDigits: 1 })} ${tr('กก.')}`);
+    put('fishSummaryWeight', measured ? `${Number(measured.meanWeight).toLocaleString()} ${tr('กรัม/ตัว')}` : '—');
+    put('fishSummaryVisits', visits.length.toLocaleString());
     const count = document.getElementById('pondCount');
     if (count) count.innerHTML = `${ponds.length} <small>${tr('บ่อ')}</small>`;
     const metrics = document.querySelectorAll('.metrics .metric');
