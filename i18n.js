@@ -270,6 +270,8 @@
     ['แก้ไขราคา','Edit prices','মূল্য সম্পাদনা করুন'],['บันทึกการแก้ไข','Save changes','পরিবর্তন সংরক্ষণ করুন'],['อัปเดตข้อมูลบ่อแล้ว','Pond details updated','পুকুরের তথ্য হালনাগাদ হয়েছে'],['MRP รวม','Total MRP','মোট MRP'],['ซื้อจริงรวม','Total actual purchase','প্রকৃত মোট ক্রয়'],['จำนวนปล่อย','Stocked quantity','মজুদের সংখ্যা'],['บ่อที่ลงทะเบียน','Registered ponds','নিবন্ধিত পুকুর'],['ตัว','fish','টি মাছ']
 ,
     ['เตรียมบ่อ คุณภาพน้ำ และติดตามงาน','Pond preparation, water quality and follow-up','পুকুর প্রস্তুতি, পানির গুণমান ও অনুসরণ'],['แหล่งที่มาและการปล่อยลงบ่อ','Source and stocking','উৎস ও মজুদ'],['ชนิดอาหารและการให้อาหาร','Feed types and feeding','খাদ্যের ধরন ও খাদ্য প্রদান']
+,
+    ['บันทึกทุกขั้นตอนตั้งแต่เตรียมบ่อจนสรุปผลการเลี้ยง','Record every step from pond preparation through production results','পুকুর প্রস্তুতি থেকে উৎপাদনের ফলাফল পর্যন্ত প্রতিটি ধাপ নথিভুক্ত করুন']
   ];
   const dict = { en: new Map(rows.map(([th,en]) => [th,en])), bn: new Map(rows.map(([th,,bn]) => [th,bn])) };
   const storageKey = 'farmdeeLanguageV1';
