@@ -32,5 +32,6 @@
   byId('fieldCheckinButton')?.addEventListener('click',checkIn);
   byId('fieldCheckoutButton')?.addEventListener('click',checkOut);
   window.addEventListener('farm-language-change',renderFieldVisitsPage);
+  window.addEventListener('farm-auth-ready',renderFieldVisitsPage);
   window.renderFieldVisitsPage=renderFieldVisitsPage;
 })();
