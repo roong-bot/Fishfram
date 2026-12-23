@@ -38,6 +38,7 @@ const syncKeys = [
   'tilapiaPondsV1',
   'tilapiaMarketBenchmarksV1',
   'tilapiaVisitsV1',
+  'tilapiaFieldVisitsV1',
   'fishWeatherCustomAreas',
   'tilapiaHarvestClosuresV1',
   'tilapiaFinanceBudgetsV1',
@@ -320,6 +321,7 @@ onAuthStateChanged(auth, async user => {
   if (registrationInProgress) return;
   activeUser = user;
   member = null;
+  window.farmCurrentUser = null;
   syncReady = false;
   if (stopCloudListener) { stopCloudListener(); stopCloudListener = null; }
   if (!user) {
@@ -338,6 +340,7 @@ onAuthStateChanged(auth, async user => {
       profileSnap = await getDoc(memberRef);
     }
     member = profileSnap.data();
+    window.farmCurrentUser = { uid: user.uid, username: member.username || user.email?.split('@')[0] || '', displayName: member.displayName || member.username || 'ผู้ใช้', role: member.role || 'worker' };
     if (member.status === 'pending') {
       showPending(member);
       return;
