@@ -292,7 +292,7 @@
     ['ประวัติสินค้าและราคา · Finisher','Product and price history · Finisher','পণ্য ও দামের ইতিহাস · ফিনিশার'],
     ['บริษัทอาหาร','Feed company','খাদ্য কোম্পানি']
   ];
-  const dict = { en: new Map(rows.map(([th,en]) => [th,en])), bn: new Map(rows.map(([th,,bn]) => [th,bn])) };
+  const dict = { en: new Map(rows.filter(row => Array.isArray(row) && row.length >= 2).map(([th,en]) => [th,en])), bn: new Map(rows.filter(row => Array.isArray(row) && row.length >= 3).map(([th,,bn]) => [th,bn])) };
   const storageKey = 'farmdeeLanguageV1';
   let language = localStorage.getItem(storageKey) || 'th';
   const originalText = new WeakMap();
