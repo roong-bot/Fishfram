@@ -353,7 +353,8 @@ onAuthStateChanged(auth, async user => {
     if (stateChanged) { location.reload(); return; }
     document.body.classList.remove('firebase-starting');
     gate.remove();
-    installAdminButton();`r`n    window.dispatchEvent(new Event("farm-auth-ready"));
+    installAdminButton();
+    window.dispatchEvent(new Event("farm-auth-ready"));
   } catch (error) {
     gateBody.className = '';
     gateBody.innerHTML = `<h1>เชื่อมต่อ Firebase ไม่สำเร็จ</h1><p>บัญชียังไม่ได้รับสิทธิ์อ่านโปรไฟล์สมาชิก</p><div class="fb-note">${escapeHtml(friendlyError(error))}<br>ฐานข้อมูลยังปิดกั้นการเข้าถึงอยู่ กรุณาติดตั้ง Firestore Rules ก่อนให้ผู้ใช้สมัคร</div><div class="fb-actions"><button class="fb-secondary" id="fbTryAgain">ลองอีกครั้ง</button><button class="fb-secondary" id="fbSignOut">ออกจากบัญชี</button></div>`;
